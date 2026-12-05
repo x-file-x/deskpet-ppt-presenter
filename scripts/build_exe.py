@@ -61,13 +61,55 @@ README_TEXT = """桌宠 PPT 讲解助手
 - 想换形象：替换 assets\\pet\\pet.png（透明底 PNG）。
 - 想让它换个性格：托盘图标右键 →「人设…」，填名字/性格/爱好，保存即生效；
   改完会问要不要按新人设重写当前 PPT 的讲稿（约 7 秒）。
-- 想让讲稿更聪明：在 config\\settings.json 的 llm 段填 base_url/model/api_key。
+- 想让讲稿更聪明：这个包**没带密钥**（打包时清空了）。在 config\\settings.json 的
+  llm 段填自己的 api_key，或设环境变量 DESKPET_LLM_KEY；不填也能讲，只是照读原文。
 - 想看日志：logs\\app.log。
 """
 
 
 def write_readme(dist: Path) -> None:
     (dist / "使用说明.txt").write_text(README_TEXT, encoding="utf-8")
+
+
+def strip_api_key(dist: Path) -> bool:
+    """把产物里所有 `config/settings*.json` 的 `llm.api_key` 清空，**只改 dist，不动源码**。
+
+    为什么必须清：`config/settings.json` 会被整包拷给别人（换电脑、发同事）。
+    带着 key 发出去 = 把自己的额度送人，而且事后没法追回（对方已经拿到了）。
+
+    为什么是 `settings*.json` 而不是只改 `settings.json`：换人设、改配置时程序会留
+    `settings.pre_whale.json` 这类备份，里面**同样有完整的 key**（第一次打包就漏了
+    这一个，grep 才翻出来）。只要前缀是 `settings` 就一起清。
+
+    清空后程序照常启动：`llm.py` 的 `is_ready()` 返回 False → 讲稿退回本地
+    「照读」规则，不报错。要用的话，对方在 `config/settings.json` 填自己的 key，
+    或设环境变量 `DESKPET_LLM_KEY`（环境变量优先级更高，不会被配置覆盖）。
+
+    返回 True 表示确实清掉了至少一个非空的 key（打印用）。
+    """
+    import json
+
+    cfg_dir = dist / "config"
+    if not cfg_dir.is_dir():
+        return False
+    cleaned = False
+    for path in sorted(cfg_dir.glob("settings*.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            print(f"提示：{path.name} 读不出来，跳过（打包后请手动检查）")
+            continue
+        llm = data.get("llm")
+        if not isinstance(llm, dict):
+            continue
+        if not str(llm.get("api_key") or "").strip():
+            continue
+        llm["api_key"] = ""
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if path.name != "settings.json":
+            print(f"已清空 {path.name} 里的 api_key（历史备份也带 key）")
+        cleaned = True
+    return cleaned
 
 
 def make_icon() -> Path | None:
@@ -175,14 +217,17 @@ def main() -> int:
     if src_anim.exists() and DIST.exists():
         shutil.copytree(src_anim, DIST / "anime" / "frames", dirs_exist_ok=True)
 
-    # 配置：settings.json 里有 LLM 的 base_url/api_key 和音色，不带过去的话新包
+    # 配置：settings.json 里有 LLM 的 base_url/model 和音色，不带过去的话新包
     # 第一次启动是空的，得重新填一遍才讲得动。machine.json **不拷**——那是窗口坐标，
     # 换台机器可能跑到屏幕外（使用说明里也写了删它）。
+    # **api_key 例外：拷完立刻清空**，这个包是打算发给别人的，不能带自己的额度。
     src_settings = ROOT / "config" / "settings.json"
     if src_settings.exists() and DIST.exists():
         (DIST / "config").mkdir(parents=True, exist_ok=True)
         shutil.copy2(src_settings, DIST / "config" / "settings.json")
-        print("已带上 config/settings.json（LLM 与音色配置）")
+        if strip_api_key(DIST):
+            print("已清空 config/settings.json 里的 llm.api_key（换机/发人前必做）")
+        print("已带上 config/settings.json（LLM 地址与音色配置，不含密钥）")
 
     # 识别模型：464MB，默认跟着走 —— 否则第一次按 Ctrl+Alt+D 得先下 464MB，
     # 断网就直接没声音识别。想瘦身就加 --no-model，运行时用 hf-mirror 现下。
