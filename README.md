@@ -77,22 +77,39 @@ python scripts/build_exe.py     # 产物在 dist\DeskPet\，整个文件夹拷�
 | `F11` | 舞台全屏 |
 | `Esc` | 退出讲解 |
 
-## 配置
+## 配置（含「你自己的密钥填在哪」）
 
-`config/settings.json`（模板见 `config/settings.example.json`）。
-大模型段示例：
+本仓库**不含任何密钥**，`config/settings.example.json` 里的 `api_key` 是空字符串。
+第一次运行后程序会生成 `config/settings.json`（该文件已在 `.gitignore` 中，**不要提交**），
+在其中填你自己的配置：
+
+| 你要配的东西 | 填在哪 | 说明 |
+|---|---|---|
+| 大模型 API Key | `config/settings.json` → `llm.api_key` | 也可用环境变量 `DESKPET_LLM_KEY`（优先级更高） |
+| 接口地址 | `config/settings.json` → `llm.base_url` | 任意 OpenAI 兼容接口；对应环境变量 `DESKPET_LLM_BASE_URL` |
+| 模型名 | `config/settings.json` → `llm.model` | 对应环境变量 `DESKPET_LLM_MODEL` |
+| 语音音色 / 语速 / 音高 | `config/settings.json` → `voice.voice_id` / `rate` / `pitch` | Edge TTS 免费音色，不需要 key |
+| 语音识别模型大小 | `config/settings.json` → `voice.stt_model` | `small` 约 460 MB，首次使用时自动下载到 `data/models/` |
 
 ```json
 "llm": {
   "provider": "openai-compatible",
   "base_url": "https://api.example.com/v1",
   "model": "your-model",
-  "api_key": "sk-..."
+  "api_key": "sk-你的key"
 }
 ```
 
-也可用环境变量 `DESKPET_LLM_BASE_URL` / `DESKPET_LLM_MODEL` / `DESKPET_LLM_KEY` 覆盖。
-没配 key 时不会报错，自动走本地照读规则。
+```powershell
+# 不想把 key 写进文件，就用环境变量（推荐）
+$env:DESKPET_LLM_KEY = "sk-你的key"
+$env:DESKPET_LLM_BASE_URL = "https://api.example.com/v1"
+$env:DESKPET_LLM_MODEL = "your-model"
+```
+
+**注意**：`config/settings.json` 会被程序写入，但**永远不要 `git add -f` 它**；
+提交前用 `git status` 确认它没出现在待提交列表里。没配 key 时程序不会报错，
+自动走本地「照读」规则（只搬运原文、不编造）。
 
 ## 测试
 
