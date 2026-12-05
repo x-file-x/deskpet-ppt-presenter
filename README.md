@@ -111,6 +111,10 @@ $env:DESKPET_LLM_MODEL = "your-model"
 提交前用 `git status` 确认它没出现在待提交列表里。没配 key 时程序不会报错，
 自动走本地「照读」规则（只搬运原文、不编造）。
 
+**打包给别人时**（`scripts/build_exe.py`）会自动把产物里 `config/settings*.json` 的
+`api_key` 清空——整包拷给别人的东西不该带你的额度（人设备份文件里也有一份 key，
+一并清）。对方拿到包后按上表填自己的 key，或设 `DESKPET_LLM_KEY`。
+
 ## 测试
 
 ```bash
