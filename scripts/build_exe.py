@@ -81,7 +81,7 @@ def strip_api_key(dist: Path) -> bool:
     `settings.pre_whale.json` 这类备份，里面**同样有完整的 key**（第一次打包就漏了
     这一个，grep 才翻出来）。只要前缀是 `settings` 就一起清。
 
-    清空后程序照常启动：`llm.py` 的 `is_ready()` 返回 False → 讲稿退回本地
+    清空后程序照常启动：`LLMConfig.usable` 返回 False → 讲稿退回本地
     「照读」规则，不报错。要用的话，对方在 `config/settings.json` 填自己的 key，
     或设环境变量 `DESKPET_LLM_KEY`（环境变量优先级更高，不会被配置覆盖）。
 
