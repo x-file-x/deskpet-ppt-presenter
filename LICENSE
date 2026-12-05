@@ -1,0 +1,30 @@
+MIT License
+
+Copyright (c) 2026 DeskPet PPT Presenter contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+范围说明（重要）
+
+1. 本许可证只覆盖本仓库内的**源代码与文档**。
+2. 本仓库**不包含**任何第三方宠物形象、动画素材、语音模型或课件：
+   这些资源属于其各自的权利人，分别适用 CC BY-NC-SA 4.0、MIT 或相应服务条款，
+   详见 `THIRD_PARTY_NOTICES.md`。若你自行把素材放进本目录，素材**不因本许可证而改变许可**。
+3. 若你基于本项目再做公开分发，请保留 `THIRD_PARTY_NOTICES.md` 中的署名与链接。

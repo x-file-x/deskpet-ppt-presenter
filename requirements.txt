@@ -1,0 +1,12 @@
+# 运行依赖（Windows）
+PySide6==6.12.0          # 三个窗口 + 状态机 UI
+python-pptx==1.0.2       # 解析 pptx 文字/备注/坐标
+comtypes==1.4.17         # PowerPoint COM 导出每页 PNG
+pywin32==312             # pythoncom（COM 公寓初始化）
+pillow==13.0.0           # 校验渲染图
+
+# 开发/测试
+pytest==9.1.1
+
+# 可选：LibreOffice 渲染分支需要（本机未装 LibreOffice，该路径未实测）
+# pymupdf==1.26.0

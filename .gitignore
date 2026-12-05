@@ -1,0 +1,37 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv*/
+.pytest_cache/
+.pytest_tmp/
+
+# ---- 运行时数据（含用户 PPT、缓存、日志，绝不入库）----
+data/
+logs/
+config/settings.json
+config/machine.json
+config/backup/
+config/*.local.json
+
+# ---- 打包产物 ----
+build/
+dist/
+*.spec
+DeskPet_*.zip
+
+# ---- 宠物素材（第三方版权，见 THIRD_PARTY_NOTICES.md；不建议入库）----
+anime/
+assets/pet/*.png
+assets/pet/*.jpg
+assets/pet/*.webp
+models/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

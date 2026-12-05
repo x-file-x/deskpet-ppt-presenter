@@ -1,0 +1,20 @@
+# 语音功能的**可选**依赖（2026-11-08）
+#
+# 不装这些，主程序照常启动：只有在托盘里打开「语音朗读」时才会用到，
+# 缺包时该开关直接不可用（ui/audio_player.audio_available），不会报错。
+#
+# 安装：
+#     .venv/Scripts/python.exe -m pip install -r requirements-voice.txt
+
+edge-tts==7.3.1        # TTS 主后端。免费、不需要 key、中文音色接近真人；要联网
+#   实测：41 字 2.1s，缓存命中 5ms；中文只返回句级时间戳（SentenceBoundary）
+
+faster-whisper==1.2.1  # STT（按住说话）。本地识别，不要 key，不要 ffmpeg
+#   实测（2026-11-09，CPU int8）：small 加载 2.2s，5s 音频识别 3.6s，中文准确
+#   注意：会带上 av>=15，而 faster-whisper 1.2.1 的 av.open 调用与 av 15+ 不兼容
+#   （metadata_errors 参数被移除）。**识别永远走 ndarray 直传绕开解码**（infra/stt.py），
+#   不要把 mp3/文件路径喂给 transcribe()
+
+# 兜底用的是 Windows 自带的 SAPI（pywin32，已在 requirements.txt 里），
+# 本机音色：Microsoft Huihui Desktop - Chinese (Simplified)
+# 模型（~460MB）放 data/models/，首次使用自动从 hf-mirror.com 下载，不要打进 exe
